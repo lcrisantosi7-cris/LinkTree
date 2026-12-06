@@ -207,8 +207,8 @@
   .page-shell { padding: 12px; }
   .profile-card {
     width: 100%;
-    height: min(735px, calc(100svh - 24px));
-    min-height: min(660px, calc(100svh - 24px));
+    height: clamp(680px, calc(100svh - 24px), 735px);
+    min-height: 680px;
     padding: 48px 29px 23px;
     border-radius: 25px;
   }
