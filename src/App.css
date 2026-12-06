@@ -1,0 +1,123 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Great+Vibes&display=swap");
+
+.page {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 60px 24px 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+  background:
+    radial-gradient(ellipse 120% 40% at 0% 0%, #0d3a85 0%, #0d3a85 55%, transparent 56%),
+    #1a4fb0;
+  /* Si tienes tu textura: */
+  /* background: url("./assets/fondo.png") center / cover no-repeat; */
+}
+
+/* Header */
+.header { display: flex; flex-direction: column; align-items: center; z-index: 2; }
+
+.avatar {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: #b5172a;
+  overflow: hidden;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.name {
+  margin: 22px 0 0;
+  font-size: 54px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.name-l {
+  font-family: "Great Vibes", cursive;
+  font-size: 88px;
+  font-weight: 400;
+  margin-right: -6px;
+}
+
+/* Botones */
+.links {
+  width: 100%;
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  z-index: 2;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  height: 66px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #aec8f5;
+  color: #1a4fb0;
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  background: #c2d6f8;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.btn:active { transform: scale(0.98); }
+
+.btn-icon {
+  width: 52px;
+  display: flex;
+  justify-content: center;
+  font-size: 40px;
+}
+.btn-label { flex: 1; text-align: center; padding-right: 52px; }
+
+/* Footer */
+.footer {
+  margin-top: 60px;
+  font-size: 18px;
+  font-weight: 500;
+  z-index: 2;
+}
+
+/* Cinnamoroll */
+.cinna { position: absolute; bottom: 0; z-index: 3; width: 150px; }
+.cinna-left { left: 10px; animation: float 3s ease-in-out infinite; }
+.cinna-right { right: 10px; animation: float 3s ease-in-out infinite 1.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Estrellas decorativas */
+.star {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  z-index: 1;
+}
+.s1 { top: 40%; right: 4%; background: #a51d34; width: 80px; height: 80px; }
+.s2 { top: 58%; left: 2%; background: #a51d34; }
+.s3 { top: 28%; left: 4%; background: rgba(255,255,255,0.1); width: 120px; height: 120px; }
+.s4 { top: 64%; right: 2%; background: rgba(255,255,255,0.12); width: 110px; height: 110px; }
+.s5 { bottom: 4%; right: 6%; background: #a51d34; width: 160px; height: 160px; }
+
+@media (max-width: 400px) {
+  .name { font-size: 44px; }
+  .name-l { font-size: 74px; }
+  .btn { height: 58px; font-size: 20px; }
+  .cinna { width: 120px; }
+}
