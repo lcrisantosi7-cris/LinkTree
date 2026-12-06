@@ -46,7 +46,7 @@ export default function App() {
             <img src={foto} alt="Lilian Gutierrez" className="avatar" />
           </div>
           <h1 className="profile-name">Lilian Gutierrez</h1>
-          <p className="profile-role">Diseñadora Grafica</p>
+          <p className="profile-role">Diseñadora Gráfica</p>
         </header>
 
         <nav className="links" aria-label="Redes sociales">
