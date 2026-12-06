@@ -262,12 +262,13 @@
   }
 
   .mascot {
-    width: 108px;
-    max-height: 110px;
+    width: 120px;
+    max-height: 112px;
   }
 
-  .mascot-left { left: 12px; }
-  .mascot-right { right: 12px; }
+  /* Spread the characters toward the card edges, like the reference. */
+  .mascot-left { left: -2px; }
+  .mascot-right { right: -2px; }
 
   .footer-brand {
     padding-bottom: 14px;
