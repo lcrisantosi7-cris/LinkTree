@@ -13,7 +13,8 @@
   position: relative;
   isolation: isolate;
   width: min(100%, 438px);
-  min-height: 735px;
+  height: 735px;
+  min-height: 680px;
   padding: 62px 52px 25px;
   display: flex;
   flex-direction: column;
@@ -43,18 +44,18 @@
 .avatar-ring {
   width: 184px;
   height: 184px;
-  padding: 7px;
+  padding: 0;
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: #c51c35;
-  box-shadow: 0 12px 34px rgba(3,21,58,.3), 0 0 0 7px rgba(255,255,255,.045);
+  box-shadow: 0 12px 34px rgba(3,21,58,.3);
   transition: transform .45s ease, box-shadow .45s ease;
 }
 
 .avatar-ring:hover {
   transform: translateY(-4px) scale(1.025);
-  box-shadow: 0 18px 40px rgba(3,21,58,.36), 0 0 0 10px rgba(255,255,255,.09);
+  box-shadow: 0 18px 40px rgba(3,21,58,.36);
 }
 
 .avatar {
@@ -63,7 +64,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center 35%;
-  border: 3px solid rgba(255,255,255,.92);
+  border: 0;
   border-radius: 50%;
 }
 
@@ -151,6 +152,7 @@
   position: relative;
   z-index: 2;
   width: 100%;
+  flex: 0 0 100px;
   min-height: 100px;
   margin-top: auto;
   display: flex;
@@ -168,8 +170,8 @@
 
 .mascot {
   position: absolute;
-  bottom: -10px;
-  width: 96px;
+  bottom: -7px;
+  width: clamp(68px, 21vw, 90px);
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 8px 9px rgba(4,25,67,.2));
@@ -201,7 +203,8 @@
   .page-shell { padding: 12px; }
   .profile-card {
     width: 100%;
-    min-height: max(680px, calc(100svh - 24px));
+    height: min(735px, calc(100svh - 24px));
+    min-height: min(660px, calc(100svh - 24px));
     padding: 48px 29px 23px;
     border-radius: 25px;
   }
@@ -211,14 +214,14 @@
   .link-pill { min-height: 52px; font-size: 17px; gap: 13px; padding-inline: 16px; }
   .link-icon { flex-basis: 41px; width: 41px; height: 41px; font-size: 23px; }
   .link-label { padding-right: 41px; }
-  .mascot { width: 82px; }
-  .mascot-left { left: -17px; }
-  .mascot-right { right: -17px; }
+  .mascot { width: clamp(68px, 19vw, 82px); bottom: -5px; }
+  .mascot-left { left: clamp(-17px, -3vw, -8px); }
+  .mascot-right { right: clamp(-17px, -3vw, -8px); }
 }
 @media (max-width: 360px) {
   .profile-card { padding-right: 23px; padding-left: 23px; }
   .avatar-ring { width: 146px; height: 146px; }
-  .mascot { width: 73px; }
+  .mascot { width: 70px; }
   .link-pill { gap: 10px; padding-inline: 12px; }
   .link-label { padding-right: 38px; }
 }
