@@ -2,17 +2,20 @@
 
 .page-shell {
   width: 100%;
+  min-height: 100vh;
   min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px 16px;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
 
 .profile-card {
   position: relative;
   isolation: isolate;
   width: min(100%, 438px);
+  max-width: 100%;
+  min-width: 0;
   height: 735px;
   min-height: 680px;
   padding: 62px 52px 25px;
@@ -204,10 +207,13 @@
 }
 
 @media (max-width: 520px) {
-  .page-shell { padding: 12px; }
+  .page-shell {
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
   .profile-card {
     width: 100%;
-    height: clamp(680px, calc(100svh - 24px), 735px);
+    max-width: 438px;
+    height: clamp(680px, calc(100svh - 20px), 735px);
     min-height: 680px;
     padding: 48px 29px 23px;
     border-radius: 25px;
@@ -219,7 +225,10 @@
   .link-icon { flex-basis: 41px; width: 41px; height: 41px; font-size: 23px; }
   .link-label { padding-right: 41px; }
   .profile-footer { bottom: 8px; height: 96px; }
-  .mascot { width: clamp(72px, 21vw, 88px); max-height: 94px; }
+  .mascot {
+    width: clamp(68px, 20vw, 88px);
+    max-height: 94px;
+  }
   .mascot-left { left: 8px; }
   .mascot-right { right: 8px; }
 }
@@ -232,6 +241,118 @@
   .link-pill { gap: 10px; padding-inline: 12px; }
   .link-label { padding-right: 38px; }
 }
+
+/* Tablets: keep the same vertical composition without stretching the card. */
+@media (min-width: 521px) and (max-width: 1024px) {
+  .page-shell {
+    padding: 28px max(24px, env(safe-area-inset-left));
+  }
+  .profile-card {
+    width: min(438px, calc(100vw - 48px));
+    height: 735px;
+  }
+  .mascot {
+    width: clamp(82px, 10vw, 100px);
+  }
+}
+
+/* Short landscape screens: compact spacing, but keep every element visible. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .page-shell {
+    align-items: flex-start;
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .profile-card {
+    width: min(420px, calc(100vw - 24px));
+    height: 560px;
+    min-height: 560px;
+    padding: 25px 42px 18px;
+  }
+  .avatar-ring {
+    width: 132px;
+    height: 132px;
+  }
+  .profile-name {
+    margin-top: 12px;
+    font-size: clamp(24px, 4vw, 29px);
+  }
+  .profile-role {
+    margin-top: 4px;
+    font-size: 14px;
+  }
+  .links {
+    margin-top: 14px;
+    gap: 11px;
+  }
+  .link-pill {
+    min-height: 45px;
+    padding-block: 3px;
+    font-size: 16px;
+  }
+  .link-icon {
+    flex-basis: 37px;
+    width: 37px;
+    height: 37px;
+    font-size: 21px;
+  }
+  .link-label {
+    padding-right: 37px;
+  }
+  .profile-footer {
+    bottom: 5px;
+    height: 78px;
+  }
+  .mascot {
+    width: 70px;
+    max-height: 76px;
+  }
+  .mascot-left { left: 8px; }
+  .mascot-right { right: 8px; }
+  .footer-brand {
+    padding-bottom: 9px;
+    font-size: 11px;
+  }
+}
+
+/* Very narrow phones, including compact iPhone and Android models. */
+@media (max-width: 340px) {
+  .profile-card {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+  .avatar-ring {
+    width: 138px;
+    height: 138px;
+  }
+  .profile-name {
+    font-size: 26px;
+  }
+  .links {
+    gap: 16px;
+  }
+  .link-pill {
+    gap: 8px;
+    padding-inline: 10px;
+    font-size: 15px;
+  }
+  .link-icon {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+    font-size: 21px;
+  }
+  .link-label {
+    padding-right: 36px;
+  }
+  .mascot {
+    width: 64px;
+    max-height: 78px;
+  }
+  .mascot-left { left: 3px; }
+  .mascot-right { right: 3px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after {
     scroll-behavior: auto !important;
