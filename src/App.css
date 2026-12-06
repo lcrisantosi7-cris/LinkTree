@@ -285,8 +285,10 @@
     height: 735px;
   }
   .mascot {
-    width: clamp(82px, 10vw, 100px);
+    width: clamp(86px, 11vw, 104px);
   }
+  .mascot-left { left: 2px; }
+  .mascot-right { right: 2px; }
 }
 
 /* Short landscape screens: compact spacing, but keep every element visible. */
