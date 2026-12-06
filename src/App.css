@@ -242,6 +242,38 @@
   .link-label { padding-right: 38px; }
 }
 
+
+/* Laptop and desktop: reserve a dedicated footer row so the mascots
+   sit below the social buttons instead of being covered by the last link. */
+@media (min-width: 1025px) {
+  .profile-card {
+    height: 810px;
+    min-height: 810px;
+    padding-bottom: 18px;
+  }
+
+  .profile-footer {
+    position: relative;
+    inset: auto;
+    flex: 0 0 112px;
+    height: 112px;
+    margin-top: auto;
+    overflow: visible;
+  }
+
+  .mascot {
+    width: 108px;
+    max-height: 110px;
+  }
+
+  .mascot-left { left: 12px; }
+  .mascot-right { right: 12px; }
+
+  .footer-brand {
+    padding-bottom: 14px;
+  }
+}
+
 /* Tablets: keep the same vertical composition without stretching the card. */
 @media (min-width: 521px) and (max-width: 1024px) {
   .page-shell {
