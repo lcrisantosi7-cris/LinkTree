@@ -48,22 +48,22 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #c51c35;
-  box-shadow: 0 12px 34px rgba(3,21,58,.3);
-  transition: transform .45s ease, box-shadow .45s ease;
+  background: transparent;
+  box-shadow: none;
+  transition: transform .45s ease;
 }
 
 .avatar-ring:hover {
   transform: translateY(-4px) scale(1.025);
-  box-shadow: 0 18px 40px rgba(3,21,58,.36);
+  box-shadow: none;
 }
 
 .avatar {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 35%;
+  object-fit: contain;
+  object-position: center;
   border: 0;
   border-radius: 50%;
 }
@@ -149,15 +149,17 @@
 }
 
 .profile-footer {
-  position: relative;
+  position: absolute;
   z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 10px;
   width: 100%;
-  flex: 0 0 100px;
-  min-height: 100px;
-  margin-top: auto;
+  height: 104px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  pointer-events: none;
 }
 
 .footer-brand {
@@ -170,17 +172,19 @@
 
 .mascot {
   position: absolute;
-  bottom: -7px;
-  width: clamp(68px, 21vw, 90px);
+  bottom: 0;
+  width: clamp(76px, 22vw, 100px);
+  max-height: 104px;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 8px 9px rgba(4,25,67,.2));
   animation: mascot-float 4.5s ease-in-out infinite;
   transition: transform .35s ease;
+  pointer-events: auto;
 }
 .mascot:hover { transform: translateY(-7px) rotate(-4deg); }
-.mascot-left { left: -28px; animation-delay: -.8s; }
-.mascot-right { right: -28px; animation-delay: -2.4s; }
+.mascot-left { left: 18px; animation-delay: -.8s; }
+.mascot-right { right: 18px; animation-delay: -2.4s; }
 
 @keyframes card-arrive {
   from { opacity: 0; transform: translateY(24px) scale(.975); }
@@ -214,14 +218,17 @@
   .link-pill { min-height: 52px; font-size: 17px; gap: 13px; padding-inline: 16px; }
   .link-icon { flex-basis: 41px; width: 41px; height: 41px; font-size: 23px; }
   .link-label { padding-right: 41px; }
-  .mascot { width: clamp(68px, 19vw, 82px); bottom: -5px; }
-  .mascot-left { left: clamp(-17px, -3vw, -8px); }
-  .mascot-right { right: clamp(-17px, -3vw, -8px); }
+  .profile-footer { bottom: 8px; height: 96px; }
+  .mascot { width: clamp(72px, 21vw, 88px); max-height: 94px; }
+  .mascot-left { left: 8px; }
+  .mascot-right { right: 8px; }
 }
 @media (max-width: 360px) {
   .profile-card { padding-right: 23px; padding-left: 23px; }
   .avatar-ring { width: 146px; height: 146px; }
-  .mascot { width: 70px; }
+  .mascot { width: 70px; max-height: 84px; }
+  .mascot-left { left: 5px; }
+  .mascot-right { right: 5px; }
   .link-pill { gap: 10px; padding-inline: 12px; }
   .link-label { padding-right: 38px; }
 }
