@@ -267,8 +267,8 @@
   }
 
   /* Spread the characters toward the card edges, like the reference. */
-  .mascot-left { left: -2px; }
-  .mascot-right { right: -2px; }
+  .mascot-left { left: -18px; }
+  .mascot-right { right: -18px; }
 
   .footer-brand {
     padding-bottom: 14px;
@@ -287,8 +287,8 @@
   .mascot {
     width: clamp(86px, 11vw, 104px);
   }
-  .mascot-left { left: 2px; }
-  .mascot-right { right: 2px; }
+  .mascot-left { left: -14px; }
+  .mascot-right { right: -14px; }
 }
 
 /* Short landscape screens: compact spacing, but keep every element visible. */
